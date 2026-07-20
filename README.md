@@ -1,10 +1,11 @@
 # Brain Kit - Your Project's Brain
 
-A small, agent-agnostic context structure that lets AI coding agents operate your project reliably across sessions — its state, methods, history, and plans in one tree, maintained by the agents themselves.
+A small, agent-agnostic context structure that lets AI coding agents operate your project reliably across sessions - its state, methods, history, and plans in one tree, maintained by the agents themselves.
 
 ## The result
 
 ```
+./* #your project files
 architecture/
 ├── 00-index.md      # tiny router — every folder has one
 ├── owner/           # owner ↔ AI bridge: current/, archive/, handbook.md, todo.md
@@ -22,7 +23,7 @@ CLAUDE.md            # thin pointer to AGENTS.md
 Paste into your AI coding agent, in a session at your repository root:
 
 ```
-Adapt the following AI workflow to my project: <THE_REPOSITORY_URL>
+Adapt the following AI workflow to my project: <THIS_REPOSITORY_URL>
 ```
 
 For an existing project the agent will analyze your codebase and ask you one batch of questions - answer once, it builds the rest. For a new project it asks a few seed questions instead.
