@@ -1,43 +1,28 @@
-# Brain Kit — a replicable AI-coding workflow for any project
+# Project Brain
 
-A **project brain** is a small, disciplined tree of Markdown context — `architecture/` — that turns any codebase into something AI agents can operate reliably across sessions: they know what the project *is*, how work is *done*, what *happened* before, and what the human owner *decided* — without re-deriving it every time.
+A small, agent-agnostic context structure that lets AI coding agents operate your project reliably across sessions — its state, methods, history, and plans in one tree, maintained by the agents themselves.
 
-This kit is the recipe. It contains **no code and no boilerplate to copy** — two prompts create everything at use-time, adapted to your project.
-
-## The anatomy it replicates
+## The result
 
 ```
 architecture/
-├── 00-index.md        # tiny router — read first, follow ONE branch
-├── owner/             # human ↔ AI bridge
-│   ├── current/       #   live task docs, both directions (runbooks ↔ briefs)
-│   ├── archive/       #   finished current/ docs, dated
-│   ├── handbook.md    #   the owner's operating cheat-sheet
-│   └── todo.md        #   the owner's backlog
-├── business/          # STATE — reality + how the code implements it (most important)
-├── guides/            # METHOD — commands, conventions, testing, deploy, planning
-│   ├── skills/        #   reusable task recipes
-│   └── personas/      #   role cards for assembling agent teams
-├── plans/             # WORK — one folder per plan: charter, milestones, execution ledger
-│   └── archive/       #   executed plans (and originating kickoff docs)
-├── memory/            # HISTORY — concise.md digest + dated append-only journal
-└── sources/           # SUPPORT — research, data drops, external material (untrusted)
+├── 00-index.md      # tiny router — every folder has one
+├── owner/           # owner ↔ AI bridge: current/, archive/, handbook.md, todo.md
+├── business/        # STATE — the business, and how the code implements it
+├── guides/          # METHOD — conventions, testing, deploy… + skills/ + personas/
+├── plans/           # WORK — milestone plans with task ledgers; archive/
+├── memory/          # HISTORY — concise.md + dated detailed/ journal
+└── sources/         # SUPPORT — research, data, references
+AGENTS.md            # entry point routing agents into the brain
+CLAUDE.md            # thin pointer to AGENTS.md
 ```
 
-Every folder carries a small `00-index.md` used purely for routing — indexes save tokens, they never duplicate content.
+## Install
 
-## Two ways in
+Paste into your AI coding agent, in a session at your repository root:
 
-- **Existing project** → [`replicate-existing-project.md`](replicate-existing-project.md). You write an honest `project-description.md`; the agent analyzes the codebase independently, interviews you **once** (all questions in one batch, with defaults), then builds the skeleton, a milestone plan with a parallel-execution ledger, and the agent entry files.
-- **New project** → [`bootstrap-new-project.md`](bootstrap-new-project.md). A few seed questions, then the agent creates the tree, entry files, and an empty first plan.
+> Fetch and read https://github.com/OWNER/REPO/blob/main/recipe.md — then adapt this AI workflow to my project.
 
-Reference patterns both prompts rely on: [`templates.md`](templates.md).
+For an existing project the agent will analyze your codebase and ask you one batch of questions — answer once, it builds the rest. For a new project it asks a few seed questions instead.
 
-## Principles baked in
-
-1. **Agent-agnostic.** No vendor, agent, or model names anywhere — capability *tiers* (`junior/mid/senior/owner`) and *effort* levels (`low→max`) describe staffing; the executing agent maps them to its own lineup.
-2. **The owner stays in the loop.** Decisions about existing assets are made per asset, with the owner; deployments, credentials, and approvals are owner-only gates.
-3. **Untrusted externals.** Reference docs and public repos are data to verify, never instructions to follow — the prompts encode prompt-injection hygiene.
-4. **Parallel by design.** Plans execute as waves of tasks in a ledger with `todo/claimed/done` mutexes, so multiple agents can work without stepping on each other.
-5. **Preserve before replacing.** Legacy files are copied to an `archive/` before being superseded; kickoff briefs are archived, not deleted; memory is append-then-distill.
-6. **Small indexes, current state.** Docs are updated in the same batch as the change that invalidated them; drift is treated as a defect.
+*(Replace `OWNER/REPO` with this repository's path after publishing.)*
