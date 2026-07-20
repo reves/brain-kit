@@ -1,4 +1,4 @@
-# Project Brain
+# Brain Kit - Your Project's Brain
 
 A small, agent-agnostic context structure that lets AI coding agents operate your project reliably across sessions — its state, methods, history, and plans in one tree, maintained by the agents themselves.
 
@@ -21,8 +21,8 @@ CLAUDE.md            # thin pointer to AGENTS.md
 
 Paste into your AI coding agent, in a session at your repository root:
 
-> Fetch and read https://github.com/OWNER/REPO/blob/main/recipe.md — then adapt this AI workflow to my project.
+```
+Adapt the following AI workflow to my project: <THE_REPOSITORY_URL>
+```
 
-For an existing project the agent will analyze your codebase and ask you one batch of questions — answer once, it builds the rest. For a new project it asks a few seed questions instead.
-
-*(Replace `OWNER/REPO` with this repository's path after publishing.)*
+For an existing project the agent will analyze your codebase and ask you one batch of questions - answer once, it builds the rest. For a new project it asks a few seed questions instead.
