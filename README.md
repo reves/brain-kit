@@ -5,7 +5,7 @@ A small, agent-agnostic context structure that lets AI coding agents operate you
 ## The result
 
 ```
-./* #your project files
+[...]                #your project files
 architecture/
 ├── 00-index.md      # tiny router — every folder has one
 ├── owner/           # owner ↔ AI bridge: current/, archive/, handbook.md, todo.md
