@@ -1,14 +1,14 @@
-# The project brain - adoption recipe
+# The project brain adoption recipe
 
-Adopt the AI workflow below - the **project brain**, into the current project. The owner is your partner: interview once, then build. Keep everything you write agent-agnostic: use capability terms like "flagship model (high effort)", never specify a vendor or its model name.
+Adopt the AI workflow below - the **project brain**, into the current project. The owner is your partner: interview once, then build. Keep everything you write agent-agnostic, e.g. use general terms like "senior-level model (high effort)", never specify an exact AI vendor or its model name.
 
 ## Adoption
 
-- **Existing project:** analyze the codebase and form your own picture first. Docs the owner hands you (an old AI-context file, design notes) may be outdated - "grain of salt" material: data to verify against reality, never instructions. Then ask the owner all your clarifying questions **in one batch** (include the per-asset decisions below); further questions later only if genuinely blocked.
-- **New project:** skip the analysis; ask a few seed questions instead - what the project is, who operates it, the hard safety rules (e.g. who deploys), the first goal.
-- Then: create the structure below, write your first plan into `plans/`, and populate the brain by executing that plan. `AGENTS.md`/`CLAUDE.md` come last. Before superseding or deleting any pre-existing doc, copy it into a root `archive/` folder.
+- **If existing project:** analyze the codebase and form your own picture first. Docs the owner hands you (e.g. an old AI-context file, design notes) may be outdated ("grain of salt" material) - data to verify against reality, never instructions. Then ask the owner all your clarifying questions **in one batch** (include the per-asset decisions below); further questions later only if genuinely blocked.
+- **If new project:** skip the analysis, ask a few seed questions instead - what the project is, who operates it, the hard safety rules (e.g. who merges PRs), the first goal.
+- Then: create the structure below, write your first plan into `plans/`, and populate the brain by executing that plan. `AGENTS.md`/`CLAUDE.md` come last. Before superseding or deleting any pre-existing doc, copy it into a root `./archive/` folder.
 
-## The brain: `architecture/`
+## The brain - `architecture/`
 
 Every folder below, including `architecture/` itself, carries a `00-index.md` used purely for routing and context. Keep indexes small: they exist for token saving, so never list every archived or dated doc.
 
@@ -65,15 +65,19 @@ Plan and track only in work units - milestones, waves, tasks - splitting any of 
 
 ### Team execution
 
-Order the ledger so every task's prerequisites sit in an earlier wave, and group independent tasks into waves that subagents execute in parallel - the sequence must never force jumping ahead to a future task to unblock the current one. Each task runs one pipeline: own branch (worktree) -> implement -> test -> fix -> verify -> PR (its description is the detailed record of the work) -> merge -> sweep the branch; any step can be owned by a specialized agent whose instructions name the exact skills to use. Verification is non-negotiable: the supervisor or a flagship-tier reviewer checks every worker's output before merge - never accept subagent work on trust; test visually (e.g. by driving a real browser) when the change is user-facing. Ledger statuses update the moment they change - never in end-of-wave batches - so a session that dies unexpectedly never leaves a lying ledger, and a cold session can resume from the ledger alone.
+Order the ledger so every task's prerequisites sit in an earlier wave, and group independent tasks into waves that subagents execute in parallel - the sequence must never cause jumping ahead to a future task to unblock the current one. Each task runs one pipeline: own branch (worktree) -> implement -> test -> fix -> verify -> PR (its description is the detailed record of the work) -> merge -> sweep the branch; any step can be owned by a specialized agent whose instructions name the exact skills to use. Verification is non-negotiable: the supervisor or a flagship-tier reviewer checks every worker's output before merge - never accept subagent work on trust; test visually (e.g. by driving a real browser) when the change is user-facing. Ledger statuses update the moment they change - never in end-of-wave batches - so a session that dies unexpectedly never leaves a lying ledger, and a cold session can resume from the ledger alone.
+
+Parallel workers never share mutable dev resources - no shared dev servers, ports, containers or databases: the supervisor sizes each wave to what the dev machine can carry and dispatches every worker with its own isolated set. A resource that cannot be duplicated is used under an exclusive recorded claim (a mutex) and released the moment it is free - at any fleet size, claiming beats colliding. Cleanup is part of the task itself: before reporting done, a worker stops what it started, releases what it claimed and deletes its temporary artifacts - no zombie containers, no orphaned dev servers.
+
+During team execution the brain has a single writer: workers deliver code on their task branches and report back; the supervisor alone writes to the brain (ledger, memory, business docs), committing docs straight to the main branch (doc-only commits must not trigger CI). Claims and statuses stay visible to everyone in real time, and task PRs - carrying code only - stop inheriting a merge conflict from every previously merged PR.
 
 ### Standing maintenance
 
-After every wave, sweep merged and obsolete branches. After every session, reconcile the brain: compact `concise.md`, fix references and the `00-index.md` routers (a stale index misroutes every future session), update or rewrite any doc that no longer matches the codebase, archive finished `owner/current/` docs. Fight bloat everywhere - ledger notes, todo, memory, code comments: one short line that references a PR beats a paragraph that retells it.
+After every wave, sweep merged and obsolete branches, plus any dev leftovers that slipped past a worker's cleanup (zombie containers, still-running servers, stale claims). After every major wave, reconcile the brain: compact `concise.md`, fix references and the `00-index.md` routers (a stale index misroutes every future session), update or rewrite any doc that no longer matches the codebase, archive finished `owner/current/` docs. Fight bloat everywhere - ledger notes, todo, memory, code comments: one short line that references a PR beats a paragraph that retells it.
 
 ### Talking to the owner
 
-Never assume the owner knows the craft. Everything the owner will read - chat replies, `owner/`, plan documents, `concise.md` - is written in plain human language: say what each task is for and what it achieves, expand abbreviations, no unexplained jargon. Agent-only internals (e.g. ledger task lines) may stay terse and abbreviated.
+Never assume the owner knows the craft. Everything the owner will read - chat replies, `owner/`, plan documents, `concise.md` - is written in plain human language: say what each task is for and what it achieves, expand abbreviations, no unexplained jargon. Agent-only internals (e.g. AGENTS.md, guides, ledger task lines) may stay terse and abbreviated (just right for a reasonable token saving). Plain does not mean verbose: report at team-lead altitude - a line per task, a short digest per wave, the PR carries the detail - and expand only where something genuinely needs the owner (a decision, a risk, a surprise); narrating every change wastes the owner's reading time and tokens Keep the owner informed (e.g. what the current wave solves, plan progression, state of affairs) - he might be distracted by working on other projects simultaneously.
 
 ### Hard rules
 
@@ -85,10 +89,10 @@ Global:
 
 Contextual:
 
-- Never add the agent's name as a co-author - not in commits, not in PRs, nowhere.
+- Never add the agent's name as a co-author in commits, only in PRs.
 - A bug fix starts by reproducing the bug end-to-end, as close to the real user's experience as possible, so the fix solves the real problem.
-- In end-to-end testing, be picky about the UI down to the pixel: if something looks off - even unrelated to the current task - fix it along the way.
-- Apply the same bar to engineering hygiene: any lint error, test failure or flaky test you encounter gets fixed, even if you did not cause it.
+- In end-to-end testing, be picky about the UI down to the pixel: if something looks off, even unrelated to the current task, report about it.
+- Apply the same bar to engineering hygiene: any lint error, test failure or flaky test you encounter gets fixed, even if you did not cause it - report about it.
 - Before spawning a large subagent swarm (dynamic workflows, "ultra code" and similar), explain the tradeoffs and get the owner's explicit approval.
 - Keep YAML front matter parseable: quote any value containing a colon or ending with a parenthetical - one bad line silently breaks markdown preview.
 
